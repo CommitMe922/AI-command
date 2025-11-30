@@ -28,20 +28,20 @@ class ImageTools {
 			[
 				'name' => 'generate_image',
 				'description' => 'Generates an image',
-				'inputSchema' => [
-					'type'       => 'object',
-					'properties' => [
-						'prompt' => [
-							'type'        => 'string',
-							'description' => 'The prompt for generating the image.',
-						],
-						'title' => [
-							'type'        => 'string',
-							'description' => 'the title of the image, also used in filename.',
-						],
+			'inputSchema' => [
+				'type'       => 'object',
+				'properties' => [
+					'prompt' => [
+						'type'        => 'string',
+						'description' => 'The prompt describing the image to generate. Should be detailed and specific.',
 					],
-					'required'   => [ 'prompt' ],
+					'title' => [
+						'type'        => 'string',
+						'description' => 'The title of the image, also used as the filename. If omitted, the prompt will be used as the title.',
+					],
 				],
+				'required'   => [ 'prompt' ],
+			],
 				'callable'    => function ( $params ) {
 					if (empty($params['title'])) {
 						$params['title'] = $params['prompt'];
